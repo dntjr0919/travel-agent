@@ -61,7 +61,11 @@ def list_itineraries(db: Session, trip_id: int, user_id: int) -> list[dict]:
             joinedload(ItineraryItem.updater),
         )
         .where(ItineraryItem.trip_id == trip_id)
-        .order_by(ItineraryItem.start_at.asc().nulls_last(), ItineraryItem.id.asc())
+        .order_by(
+            ItineraryItem.start_at.asc().nulls_last(),
+            ItineraryItem.sort_order.asc().nulls_last(),
+            ItineraryItem.id.asc(),
+        )
     )
     items = db.scalars(stmt).all()
     return [_serialize(db, item) for item in items]

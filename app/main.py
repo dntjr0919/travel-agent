@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.core.errors import AppError
-from app.routers import ai_itinerary, auth, collaborations, itineraries, pages, places, presence, reservation_imports, travel_booking_candidates, trips
+from app.routers import ai_itinerary, auth, collaborations, itineraries, pages, places, presence, reservation_imports, travel_booking_candidates, trips, worker_sync
 
 app = FastAPI(title="Travel Planner")
 
@@ -22,6 +22,7 @@ app.include_router(places.router)
 app.include_router(reservation_imports.router)
 app.include_router(travel_booking_candidates.router)
 app.include_router(ai_itinerary.router)
+app.include_router(worker_sync.router)
 
 _VALIDATION_CODE_MESSAGES = {
     "INVALID_DATE_RANGE": "시작일은 종료일보다 늦을 수 없습니다.",

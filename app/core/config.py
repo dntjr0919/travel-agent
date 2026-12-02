@@ -6,8 +6,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEFAULT_RESERVATION_ANALYSIS_MODEL = "gemini_flash_lite"
 RESERVATION_ANALYSIS_MODEL_NAMES = {
-    "gemini_flash_lite": "gemini-3.5-flash-lite",
-    "gemini_flash": "gemini-3.8-flash",
+    "gemini_flash_lite": "gemini-flash-lite-latest",
+    "gemini_flash": "gemini-4-hydrogen",
 }
 
 

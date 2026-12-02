@@ -15,7 +15,7 @@ def test_analyze_reservation_image_transport_success(client, monkeypatch):
     def fake_gemini_json_text(*, image_bytes: bytes, content_type: str, model_name: str) -> str:
         assert content_type == "image/png"
         assert image_bytes
-        assert model_name == "gemini-3.5-flash-lite"
+        assert model_name == "gemini-flash-lite-latest"
         return json.dumps(
             {
                 "kind": "transport",
@@ -66,7 +66,7 @@ def test_analyze_reservation_image_accommodation_success(client, monkeypatch):
     def fake_gemini_json_text(*, image_bytes: bytes, content_type: str, model_name: str) -> str:
         assert content_type == "image/jpeg"
         assert image_bytes
-        assert model_name == "gemini-3.5-flash-lite"
+        assert model_name == "gemini-flash-lite-latest"
         return json.dumps(
             {
                 "kind": "accommodation",
@@ -140,7 +140,7 @@ def test_editor_can_analyze_reservation_image(client, monkeypatch):
     client.post(f"/api/invitations/{token}/accept")
 
     def fake_gemini_json_text(*, image_bytes: bytes, content_type: str, model_name: str) -> str:
-        assert model_name == "gemini-3.5-flash-lite"
+        assert model_name == "gemini-flash-lite-latest"
         return json.dumps(
             {
                 "kind": "transport",
@@ -385,7 +385,7 @@ def test_analyze_reservation_image_uses_selected_model(client, monkeypatch):
     trip = create_trip(client)
 
     def fake_gemini_json_text(*, image_bytes: bytes, content_type: str, model_name: str) -> str:
-        assert model_name == "gemini-3.8-flash"
+        assert model_name == "gemini-4-hydrogen"
         return json.dumps(
             {
                 "kind": "transport",
@@ -414,7 +414,7 @@ def test_analyze_reservation_image_uses_default_model_when_missing(client, monke
     trip = create_trip(client)
 
     def fake_gemini_json_text(*, image_bytes: bytes, content_type: str, model_name: str) -> str:
-        assert model_name == "gemini-3.5-flash-lite"
+        assert model_name == "gemini-flash-lite-latest"
         return json.dumps(
             {
                 "kind": "transport",
@@ -442,7 +442,7 @@ def test_analyze_reservation_image_uses_default_model_when_blank(client, monkeyp
     trip = create_trip(client)
 
     def fake_gemini_json_text(*, image_bytes: bytes, content_type: str, model_name: str) -> str:
-        assert model_name == "gemini-3.5-flash-lite"
+        assert model_name == "gemini-flash-lite-latest"
         return json.dumps(
             {
                 "kind": "transport",

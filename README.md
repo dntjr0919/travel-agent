@@ -1,4 +1,4 @@
-# Travel Planner v1.0
+﻿# Travel Planner v1.0
 
 여행 일정, 장소, 지도, 예약 후보를 한 화면에서 정리하는 Python 웹 애플리케이션입니다. 구성원 협업과 AI 기반 여행 초안 작성 흐름을 지원합니다.
 
